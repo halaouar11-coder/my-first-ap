@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application de Points - 38 Tours</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f9; margin: 0; padding: 20px; }
+        h1 { text-align: center; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+        th { background: #333; color: #fff; }
+        input { width: 60px; text-align: center; }
+        .button-container { margin-top: 20px; text-align: center; }
+        button { padding: 10px 20px; margin: 5px; border: none; background: #007bff; color: white; cursor: pointer; border-radius: 5px; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>Application de Points - 38 Tours</h1>
+
+    <table id="scoreTable">
+        <thead>
+            <tr>
+                <th>Tour</th>
+                <th>Hamza</th>
+                <th>Abderzakk</th>
+                <th>ABDEJALIL</th>
+                <th>Hicham</th>
+                <th>Othman</th>
+                <th>Brahim</th>
+                <th>Moyenne</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <div class="button-container">
+        <button onclick="calculateTotals()">Calculer Totaux</button>
+        <button onclick="resetTable()">Réinitialiser</button>
+    </div>
+
+    <script>
+        const players = ["Hamza", "Abderzakk", "ABDEJALIL", "Hicham", "Othman", "Brahim"];
+        const rounds = 38;
+        const tableBody = document.querySelector('#scoreTable tbody');
+
+        // Générer les lignes pour 38 tours
+        for (let i = 1; i <= rounds; i++) {
+            const row = document.createElement('tr');
+            row.innerHTML = `<td>${i}</td>` + players.map(p => `<td><input type='number' value='0'></td>`).join('') + `<td class='total'>0</td>`;
+            tableBody.appendChild(row);
+        }
+
+        function calculateTotals() {
+            let cumulative = players.map(_ => 0);
+
+            for (let row of tableBody.rows) {
+                players.forEach((p, index) => {
+                    const val = parseInt(row.cells[index+1].querySelector('input').value) || 0;
+                    cumulative[index] += val;
+                    row.cells[index+1].querySelector('input').value = cumulative[index];
+                });
+                // Calculer la moyenne de la ligne
+                const sum = cumulative.reduce((a,b)=>a+b,0);
+                row.cells[players.length + 1].textContent = Math.round(sum/players.length);
+            }
+        }
+
+        function resetTable() {
+            for (let row of tableBody.rows) {
+                for (let i = 1; i <= players.length; i++) {
+                    row.cells[i].querySelector('input').value = 0;
+                }
+                row.cells[players.length + 1].textContent = 0;
+            }
+        }
+    </script>
+</body>
+</html>
